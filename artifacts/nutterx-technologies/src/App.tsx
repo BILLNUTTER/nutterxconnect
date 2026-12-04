@@ -26,6 +26,8 @@ import { TooltipProvider } from '@/components/ui/tooltip';
 const queryClient = new QueryClient();
 const whatsappUrl = 'https://wa.me/254758891491';
 const phoneHref = 'tel:+254758891491';
+const botPairingUrl = 'https://nutterx-md-pairing.onrender.com';
+const botForkUrl = 'https://github.com/BILLNUTTER/NUTTERX-MD/fork';
 const emailAddresses = ['nutterxconnect@gmail.com', 'nutterxtech@gmail.com'];
 const emailHref = `mailto:${emailAddresses.join(',')}`;
 const socialLinks: { label: string; href: string; icon: IconType }[] = [
@@ -402,6 +404,17 @@ function AppContent() {
                 >
                   Deploy Now <ArrowUpRight size={16} />
                 </button>
+                <div className="bot-deploy-actions">
+                  <a className="button button-primary" href={botPairingUrl} target="_blank" rel="noopener noreferrer">
+                    Pair WhatsApp <ArrowUpRight size={16} />
+                  </a>
+                  <a className="button bot-fork-button" href={botForkUrl} target="_blank" rel="noopener noreferrer">
+                    Fork NUTTERX-MD <ArrowUpRight size={16} />
+                  </a>
+                </div>
+                <p className="bot-session-notice">
+                  Pair only a WhatsApp account you own or are authorized to manage. Your session ID is a private login credential—never send it by DM; store it only in your own hosting provider&apos;s secret settings.
+                </p>
               </div>
               <div className="bot-visual" aria-label="Illustration of a WhatsApp bot conversation">
                 <div className="bot-orbit" />
