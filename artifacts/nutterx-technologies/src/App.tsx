@@ -22,6 +22,7 @@ import type { IconType } from 'react-icons';
 import { ErrorBoundary } from '@/components/error-boundary';
 import { Toaster } from '@/components/ui/toaster';
 import { TooltipProvider } from '@/components/ui/tooltip';
+import { SupportNutterx } from '@/components/support-nutterx';
 
 const queryClient = new QueryClient();
 const whatsappUrl = 'https://wa.me/254758891491';
@@ -633,6 +634,7 @@ function AppContent() {
                  <span className="contact-item"><span className="contact-location">KENYA</span></span>
               </Reveal>
             </div>
+            <SupportNutterx />
           </div>
         </section>
 

@@ -10,6 +10,8 @@ servers:
 tags:
   - name: health
     description: Health operations
+  - name: support
+    description: NutterX support payments
 paths:
   /healthz:
     get:
@@ -24,6 +26,117 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+  /support/config:
+    get:
+      operationId: getSupportConfig
+      tags: [support]
+      summary: Get support payment limits
+      description: Returns the configured maximum contribution amount in KES.
+      responses:
+        "200":
+          description: Support payment configuration
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SupportConfig"
+        "503":
+          description: Support payments are not configured
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+  /support/paylor/stk-push:
+    post:
+      operationId: initiateSupportPayment
+      tags: [support]
+      summary: Send a support payment prompt
+      description: Starts a Paylor M-Pesa STK Push for a supporter-selected amount.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SupportPaymentInput"
+      responses:
+        "200":
+          description: Payment prompt created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SupportPaymentStarted"
+        "400":
+          description: Invalid phone number or amount
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "429":
+          description: Please wait before requesting another prompt
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "502":
+          description: Payment provider could not create the prompt
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "503":
+          description: Support payments are not configured
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "403":
+          description: Request origin is not allowed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+  /support/paylor/webhook:
+    post:
+      operationId: receivePaylorSupportWebhook
+      tags: [support]
+      summary: Receive a signed Paylor payment event
+      description: Accepts Paylor callbacks after verifying the raw-body HMAC signature.
+      parameters:
+        - in: header
+          name: X-Webhook-Signature
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PaylorWebhookPayload"
+      responses:
+        "200":
+          description: Callback received
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PaylorWebhookReceived"
+        "400":
+          description: Invalid callback body
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "401":
+          description: Invalid callback signature
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "503":
+          description: Webhook verification is not configured
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
 components:
   schemas:
     HealthStatus:
@@ -33,4 +146,77 @@ components:
           type: string
       required:
         - status
+    SupportConfig:
+      type: object
+      properties:
+        maxAmountKes:
+          type: number
+          multipleOf: 1
+          minimum: 1
+      required:
+        - maxAmountKes
+    SupportPaymentInput:
+      type: object
+      properties:
+        phone:
+          type: string
+          minLength: 9
+          maxLength: 20
+        amount:
+          type: number
+          multipleOf: 1
+          minimum: 1
+      required:
+        - phone
+        - amount
+    SupportPaymentStarted:
+      type: object
+      properties:
+        status:
+          type: string
+        message:
+          type: string
+      required:
+        - status
+        - message
+    PaylorWebhookPayload:
+      type: object
+      properties:
+        event:
+          type: string
+          minLength: 1
+        transaction:
+          type: object
+          properties:
+            id:
+              type: string
+            reference:
+              type: string
+            amount:
+              type: number
+            status:
+              type: string
+            mpesaReceipt:
+              type: string
+          required:
+            - reference
+            - amount
+            - status
+      required:
+        - event
+        - transaction
+    PaylorWebhookReceived:
+      type: object
+      properties:
+        received:
+          type: boolean
+      required:
+        - received
+    ApiError:
+      type: object
+      properties:
+        error:
+          type: string
+      required:
+        - error
 
