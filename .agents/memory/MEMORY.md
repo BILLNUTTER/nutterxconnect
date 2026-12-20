@@ -1,1 +1,0 @@
-- [OpenAPI integer schemas](openapi-zod-integers.md) — use `number` plus `multipleOf: 1` with this workspace's generated Zod schemas.
