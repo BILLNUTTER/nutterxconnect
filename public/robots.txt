@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://nutterx-connect.vercel.app/sitemap.xml
