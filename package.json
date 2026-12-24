@@ -1,6 +1,6 @@
 {
   "name": "nutterx-technologies",
-  "version": "0.2.1",
+  "version": "0.4.1",
   "description": "NutterX Technologies website - plain JavaScript frontend with a Node.js (Express) backend",
   "private": true,
   "type": "module",

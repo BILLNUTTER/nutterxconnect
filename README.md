@@ -1,4 +1,4 @@
-# NutterX Connect v0.2.1
+# NutterX Connect v0.4.1
 
 Plain JavaScript website with a Node.js backend. No TypeScript, no framework, no build step.
 
@@ -32,6 +32,21 @@ Open http://localhost:3000
 - `GET /api/healthz` returns `{ "status": "ok" }`
 
 ## Changelog
+
+### v0.4.1
+- Renamed "Get a Quote" to "Get Pricing" (section #pricing) so it is not mistaken for motivational quotes.
+
+### v0.4.0
+- New "Request a Quote" section (#quote) with a quote request form that opens WhatsApp. "Get a Quote" buttons now go to it.
+
+### v0.3.0
+- New service: Billing System for WiFi ISPs (https://nutterx-billing.vercel.app/), added to Services, hero panel, contact form, footer and search-engine data.
+
+### v0.3.0
+- New service: Billing System for WiFi ISPs (https://nutterx-billing.vercel.app/), added to Services, hero panel, contact form, footer and search-engine data.
+
+### v0.2.2
+- Fixed a mix of new page and old styles caused by browser caching (CSS/JS now revalidate and are versioned).
 
 ### v0.2.1
 - Fixed blank unstyled page when `index.html` is opened directly or hosted statically (asset paths are now relative).

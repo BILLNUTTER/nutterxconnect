@@ -7,6 +7,7 @@
 - Main website: https://nutterx-connect.vercel.app/
 - NutterX AI: https://nutterx-ai.vercel.app/
 - Social App: https://whatschat-liard.vercel.app
+- Billing System for WiFi ISPs: https://nutterx-billing.vercel.app/
 
 ## Services
 
@@ -15,6 +16,7 @@
 - WhatsApp bot deployment: business communication and automation, from KSh 70 per month.
 - WiFi solutions: hotspot packages and home internet packages.
 - Custom systems: software and systems designed around practical needs.
+- Billing system for WiFi ISPs: a billing system designed for WiFi internet service providers to manage customer billing.
 - Social App: a WhatsApp-style web app to find new friends, advertise products, and chat.
 
 ## WiFi package prices

@@ -178,4 +178,37 @@
     openWhatsApp('Hello NutterX Technologies, my name is ' + name + '. I am interested in: ' + service + '.\n\n' + message);
     form.reset();
   });
+
+  /* Pricing form: composes a WhatsApp price request */
+  var quoteForm = $('#quote-form');
+  var quoteError = $('#qf-error');
+  if (quoteForm) {
+    quoteForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var f = quoteForm.elements;
+      var name = f.name.value.trim();
+      var phone = f.phone.value.trim();
+      var details = f.details.value.trim();
+      [f.name, f.phone, f.details].forEach(function (el) { el.classList.remove('invalid'); });
+      var missing = [];
+      if (!name) { f.name.classList.add('invalid'); missing.push('name'); }
+      if (!phone) { f.phone.classList.add('invalid'); missing.push('phone number'); }
+      if (!details) { f.details.classList.add('invalid'); missing.push('project details'); }
+      if (missing.length) {
+        quoteError.textContent = 'Please enter your ' + missing.join(', ') + '.';
+        quoteError.hidden = false;
+        return;
+      }
+      quoteError.hidden = true;
+      openWhatsApp(
+        'Hello NutterX Technologies, I would like to request a price for a project.\n\n' +
+        'Name: ' + name + '\n' +
+        'Phone: ' + phone + '\n' +
+        'Service: ' + f.service.value + '\n' +
+        'Timeline: ' + f.timeline.value + '\n\n' +
+        'Details: ' + details
+      );
+      quoteForm.reset();
+    });
+  }
 })();

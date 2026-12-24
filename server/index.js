@@ -57,10 +57,20 @@ app.use('/api', api);
 // ---- Frontend --------------------------------------------------------
 app.get(Object.keys(templated), (req, res) => {
   const [file, type] = templated[req.path];
+  res.setHeader('Cache-Control', 'no-cache');
   res.type(type).send(templateCache.get(file));
 });
 
-app.use(express.static(publicDir, { index: false, maxAge: '1h' }));
+// HTML, CSS and JS are always revalidated so updates show up straight away.
+app.use(
+  express.static(publicDir, {
+    index: false,
+    setHeaders(res, filePath) {
+      const cacheable = /\.(png|jpe?g|svg|ico|webp)$/i.test(filePath);
+      res.setHeader('Cache-Control', cacheable ? 'public, max-age=86400' : 'no-cache');
+    },
+  }),
+);
 
 // Unknown pages go back to the home page (assets use relative paths).
 app.use((_req, res) => {
